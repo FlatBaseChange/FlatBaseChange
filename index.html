@@ -130,12 +130,14 @@
 			];
 			const splash = document.querySelector("#splash");
 			const splashText = splashes[Math.floor(Math.random() * splashes.length)];
-			if (splashText === "Alright fine but make sure you make it look like you wrote it!") {
-				splash.append(
-					"Alright fine but make sure you",
-					document.createElement("br"),
-					"make it look like you wrote it!"
-				);
+			const splashLineBreaks = new Map([
+				["Alright fine but make sure you make it look like you wrote it!", ["Alright fine but make sure you", "make it look like you wrote it!"]],
+				["I only upload high quality exercise solutions!", ["I only upload high quality", "exercise solutions!"]],
+				["New solutions every day until I get to chapter 3!", ["New solutions every day", "until I get to chapter 3!"]]
+			]);
+			const splashLines = splashLineBreaks.get(splashText);
+			if (splashLines) {
+				splash.append(splashLines[0], document.createElement("br"), splashLines[1]);
 			} else {
 				splash.textContent = splashText;
 			}
