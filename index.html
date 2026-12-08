@@ -68,6 +68,18 @@
 	<body>
 		<main>
 			<h1>FlatBaseChange</h1>
+			<p class="splash" id="splash"></p>
+			.splash {
+					display: inline-block;
+					margin: 0 0 0 12px;
+					color: #ffff55;
+					font: bold 16px/1.2 sans-serif;
+					text-shadow: 1px 1px 0 #555;
+					transform: rotate(-12deg);
+					}
+			const splashes = ["Stop asking for other textbooks!", "Stand and deliver!", "Also try StackExchange!"];
+			document.querySelector("#splash").textContent =
+			splashes[Math.floor(Math.random() * splashes.length)];
 			<p class="subtitle">Solutions to Hartshorne Exercises</p>
 			<p class="subtitle">Now with 40% more Git!</p>
 			<div class="actions">
