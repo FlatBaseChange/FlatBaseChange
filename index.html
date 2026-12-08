@@ -7,6 +7,13 @@
 		<meta name="description" content="The FlatBaseChange manuscript, source files, and release history." />
 		<title>FlatBaseChange | Manuscript</title>
 		<style>
+			@font-face {
+				font-family: "RuneScape";
+				src: url("VisualAssets/RuneScape-Chat-Bold-07.woff2") format("woff2");
+				font-style: normal;
+				font-weight: 700;
+				font-display: swap;
+			}
 			:root {
 				color-scheme: light;
 				--paper: #f2f0e9;
@@ -32,12 +39,22 @@
 			h1 { display: inline-block; font-size: clamp(48px, 8vw, 82px); font-weight: 500; letter-spacing: -0.045em; line-height: 0.98; margin: 0 0 8px; }
 			.splash {
 				display: inline-block;
-				margin: 12px 0 0 12px;
-				color: #ffff55;
+				margin: 12px 0 0 -90px;
+				color: #7e57c2;
 				font: bold 16px/1.2 sans-serif;
 				text-shadow: 1px 1px 0 #555;
-				transform: rotate(-12deg);
+				transform: rotate(17deg);
+				animation: splash-pulse 1.2s ease-in-out infinite;
 				vertical-align: top;
+			}
+			.splash.runescape-font {
+				font-family: "RuneScape", sans-serif;
+				color: #ffff55;
+				font-size: 20px;
+			}
+			@keyframes splash-pulse {
+				0%, 100% { transform: rotate(17deg) scale(1); }
+				50% { transform: rotate(17deg) scale(1.2); }
 			}
 			.subtitle { color: var(--muted); font-size: 20px; line-height: 1.4; margin: 0 0 30px; }
 			.actions { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -71,7 +88,10 @@
 				main { width: min(100% - 36px, 560px); padding: 46px 0 56px; }
 				.preview iframe { height: 440px; }
 			}
-			@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; } }
+			@media (prefers-reduced-motion: reduce) {
+				*, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
+				.splash { animation: none; }
+			}
 		</style>
 	</head>
 	<body>
@@ -79,7 +99,6 @@
 			<h1>FlatBaseChange</h1>
 			<p class="splash" id="splash"></p>
 			<p class="subtitle">Solutions to Hartshorne Exercises</p>
-			<p class="subtitle">Now with 40% more Git!</p>
 			<div class="actions">
 				<a class="action primary" id="pdf-link" href="HartshorneSolutions/Hartshorne%20Solutions.pdf" target="_blank" rel="noopener" aria-disabled="true"><span>Read PDF</span><span class="arrow" aria-hidden="true">↗</span></a>
 				<a class="action" id="source-link" href="HartshorneSolutions/Hartshorne%20Solutions.tex" download aria-disabled="true"><span>LaTeX source</span><span class="arrow" aria-hidden="true">↓</span></a>
@@ -93,9 +112,19 @@
 			</section>
 		</main>
 		<script>
-			const splashes = ["Stop asking for other textbooks!", "Stand and deliver!", "Also try StackExchange!"];
-			document.querySelector("#splash").textContent =
-				splashes[Math.floor(Math.random() * splashes.length)];
+			const splashes = 
+			[
+			"Stop asking for other textbooks!", 
+			"Stand and deliver!", 
+			"Also try StackExchange!",
+			"Try again later!"
+			];
+			const splash = document.querySelector("#splash");
+			const splashText = splashes[Math.floor(Math.random() * splashes.length)];
+			splash.textContent = splashText;
+			if (splashText === "Stand and deliver!") {
+				splash.classList.add("runescape-font");
+			}
 
 			const pdfLink = document.querySelector("#pdf-link");
 			const sourceLink = document.querySelector("#source-link");
