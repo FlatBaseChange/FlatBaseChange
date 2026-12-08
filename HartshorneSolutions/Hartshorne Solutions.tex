@@ -1,0 +1,334 @@
+\documentclass[12pt]{report}
+\usepackage[margin=0.5in]{geometry}
+\usepackage{tikz}
+\usepackage{color}
+\usepackage{amscd,amssymb, amsmath, wasysym}
+\usepackage{amsfonts}
+\usepackage{mathrsfs}    % [00pt]changes size of font
+\usepackage{amsmath}    % math enhancements latex2e (replaces amstex)
+\usepackage{amsthm}     % proclaims theoremstyle/proof environments
+\usepackage{amscd}      % commutative Diagram environment
+\usepackage{amssymb}    % AMSFonts and symbols
+\usepackage{eucal}      % Euler Cal/Script Fonts
+\usepackage{latexsym}   % latex symbols (like \pounds)
+\usepackage{graphicx}   % graphic package for postscript figures
+\usepackage{verbatim}   % for comment environment
+\usepackage[all]{xy}     % commutative diagram
+\usepackage{tikz}
+\usepackage{faktor,tikz-cd,relsize,mathtools}
+%\usepackage[style=apa, backend=biber, natbib=true]{biblatex}
+\usetikzlibrary{matrix}
+
+% `tikz-cd` is necessary to draw commutative diagrams.
+\RequirePackage{tikz-cd}
+% `amssymb` is necessary for `\lrcorner` and `\ulcorner`.
+\RequirePackage{amssymb}
+% `calc` is necessary to draw curved arrows.
+\usetikzlibrary{calc}
+% `pathmorphing` is necessary to draw squiggly arrows.
+\usetikzlibrary{decorations.pathmorphing}
+
+% A TikZ style for curved arrows of a fixed height, due to AndréC.
+\tikzset{curve/.style={settings={#1},to path={(\tikztostart)
+			.. controls ($(\tikztostart)!\pv{pos}!(\tikztotarget)!\pv{height}!270:(\tikztotarget)$)
+			and ($(\tikztostart)!1-\pv{pos}!(\tikztotarget)!\pv{height}!270:(\tikztotarget)$)
+			.. (\tikztotarget)\tikztonodes}},
+	settings/.code={\tikzset{quiver/.cd,#1}
+		\def\pv##1{\pgfkeysvalueof{/tikz/quiver/##1}}},
+	quiver/.cd,pos/.initial=0.35,height/.initial=0}
+
+% TikZ arrowhead/tail styles.
+\tikzset{tail reversed/.code={\pgfsetarrowsstart{tikzcd to}}}
+\tikzset{2tail/.code={\pgfsetarrowsstart{Implies[reversed]}}}
+\tikzset{2tail reversed/.code={\pgfsetarrowsstart{Implies}}}
+% TikZ arrow styles.
+\tikzset{no body/.style={/tikz/dash pattern=on 0 off 1mm}}
+
+\usepackage[hidelinks]{hyperref}
+
+%Example: \begin{EX}{12.6.} \end{EX}
+\newenvironment{EX}[1]{\vspace{.3cm}\begin{namelist}{000000}\item[#1]}{\end{namelist}}
+
+%
+%
+%===================================================================%
+
+
+%========================================================%
+%         Input CONSTANT DEFINITION                      %
+%========================================================%
+
+
+%========================================================%
+%         CONSTANT DEFINITION                            %
+%========================================================%
+
+
+% Numbers
+\newcommand{\nB}{\mathbb{B}}   
+\newcommand{\nE}{\mathbb{E}}   
+\newcommand{\nN}{\mathbb{N}}                     % natural number
+\newcommand{\nZ}{\mathbb{Z}}                     % integer number
+\newcommand{\nR}{\mathbb{R}}                     % real number
+\newcommand{\nC}{\mathbb{C}}                     % complex number
+\newcommand{\nD}{\mathbb{D}}
+\newcommand{\nQ}{\mathbb{Q}}                     % complex number
+\newcommand{\nG}{\mathbb{G}}                     % Grassmannian
+\newcommand{\nF}{\mathbb{F}}                     % Field
+\newcommand{\nS}{\mathbb{S}}                     %
+\newcommand{\nT}{\mathbb{T}}                     %
+\newcommand{\nH}{\mathbb{H}}                     % 
+\newcommand{\nL}{\mathbb{L}}                     % 
+\newcommand{\nV}{\mathbb{V}}                     % 
+
+% Spaces
+\newcommand{\nP}{\mathbb{P}}                     % projective space
+\newcommand{\uP}{\mathbb{P}}
+\newcommand{\nA}{\mathbb{A}}                     % affine space
+\newcommand{\bP}{\mathbf{P}}                     % affine space
+\newcommand{\bT}{\mathbf{T}}  
+\newcommand{\bU}{\mathbf{U}} 
+\newcommand{\bV}{\mathbf{V}} 
+\newcommand{\bd}{\mathbf{d}} 
+\newcommand{\ba}{\mathbf{a}} 
+\newcommand{\bb}{\mathbf{b}} 
+\newcommand{\bO}{\mathbf{O}} 
+\newcommand{\bF}{\mathbf{F}} 
+\newcommand{\bII}{\mathbf{II}} 
+\newcommand{\bIII}{\mathbf{III}} 
+
+% Sheaf symbol
+\newcommand{\sA}{\mathscr{A}}
+\newcommand{\sB}{\mathscr{B}}
+\newcommand{\sC}{\mathscr{C}}
+\newcommand{\sD}{\mathscr{D}}
+\newcommand{\sE}{\mathscr{E}}
+\newcommand{\sF}{\mathscr{F}}
+\newcommand{\sG}{\mathscr{G}}
+\newcommand{\sg}{\mathscr{g}}
+\newcommand{\sGr}{\mathscr{G}r}
+\newcommand{\sO}{\mathscr{O}}                    % structure sheaf
+\newcommand{\sH}{\mathscr{H}}
+\newcommand{\sI}{\mathscr{I}}                    % ideal sheaf
+\newcommand{\sJ}{\mathscr{J}}
+\newcommand{\mJ}{\mathcal{J}}                    % multiplier ideal sheaf
+\newcommand{\sK}{\mathscr{K}}
+\newcommand{\sL}{\mathscr{L}}
+\newcommand{\sM}{\mathscr{M}}
+\newcommand{\sN}{\mathscr{N}}
+\newcommand{\sP}{\mathscr{P}}
+\newcommand{\sQ}{\mathscr{Q}}
+\newcommand{\sR}{\mathscr{R}}
+\newcommand{\sS}{\mathscr{S}}
+\newcommand{\sT}{\mathscr{T}}
+\newcommand{\sU}{\mathscr{U}}
+\newcommand{\sV}{\mathscr{V}}
+\newcommand{\I}{\mathscr{I}}
+\newcommand{\J}{\mathcal{J}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\sX}{\mathscr{X}}
+\newcommand{\sOmega}{\mathscr{\Omega}}
+\newcommand{\sGamma}{\mathscr{\Gamma}}
+\newcommand{\ud}{\partial} 
+
+\DeclareMathOperator{\Ab}{Ab}                    % Ab
+\DeclareMathOperator{\Alb}{Alb}                  % Alb
+\DeclareMathOperator{\ann}{ann}                  % ann
+\DeclareMathOperator{\an}{an}                    % an
+\DeclareMathOperator{\Ass}{Ass}                  % Ass
+\DeclareMathOperator{\Aut}{Aut}                  % Aut
+\DeclareMathOperator{\Alg}{Alg}                  % Alg
+\DeclareMathOperator{\alg}{alg}                  % alg
+\DeclareMathOperator{\adeg}{adeg}                % adeg
+\DeclareMathOperator{\Alt}{Alt}                  % Alg
+\DeclareMathOperator{\Bl}{Bl}                    % Blowup
+\DeclareMathOperator{\bl}{Bl}                    % Blowup
+\DeclareMathOperator{\bbl}{bl}                    % Blowup
+\DeclareMathOperator{\bideg}{bideg}              % bideg
+\DeclareMathOperator{\bireg}{bireg}              % bireg
+\DeclareMathOperator{\Bs}{Bs}                    % Base locus
+\DeclareMathOperator{\Char}{char}                % char
+\DeclareMathOperator{\ch}{ch}                    % ch
+\DeclareMathOperator{\Cl}{Cl}                    % Cl
+\DeclareMathOperator{\cl}{cl}                    % cl
+\DeclareMathOperator{\Cliff}{Cliff}              % Cliff
+\DeclareMathOperator{\codh}{codh}                % codh
+\DeclareMathOperator{\cd}{cd}                    % cd
+\DeclareMathOperator{\Cone}{Cone}                % Cont
+\DeclareMathOperator{\Cont}{Cont}                % Cont
+\newcommand{\codepth}{\mbox{codepth}}            % codepth
+\DeclareMathOperator{\codim}{codim}              % codim
+\DeclareMathOperator{\Coker}{Coker}              % Coker
+\DeclareMathOperator{\coker}{Coker}              % Coker
+\DeclareMathOperator{\Coh}{\bf Coh}              % Coh: Coherent sheaves category
+\DeclareMathOperator{\CLC}{CLC}                  % center of log canonical singularities
+\DeclareMathOperator{\D}{D}                      % D: Derived category
+\DeclareMathOperator{\udh}{dh}                   % dh
+\DeclareMathOperator{\udef}{def}                 % def
+\DeclareMathOperator{\depth}{depth}              % depth
+\DeclareMathOperator{\Der}{Der}                  % Der
+\newcommand{\diam}{\mbox{diam}}                  % diam
+\newcommand{\sDiv}{\mbox{div}}                   % div
+\DeclareMathOperator{\udiv}{div}                 % div
+\DeclareMathOperator{\Div}{Div}                  % Div
+\DeclareMathOperator{\Diff}{Diff}                % Diff
+\DeclareMathOperator{\diag}{diag}                % Diff
+\DeclareMathOperator{\Ga}{{\bf G}_a}              % Ga
+\DeclareMathOperator{\Gal}{Gal}                  % Gal
+\DeclareMathOperator{\GL}{GL}                    % GL
+\DeclareMathOperator{\gon}{gon}                  % gon
+\DeclareMathOperator{\gr}{gr}                    % gr
+\DeclareMathOperator{\grad}{grad}                % grad
+\DeclareMathOperator{\grade}{grade}              % grade
+\DeclareMathOperator{\Grad}{Grad}                % Grad
+\DeclareMathOperator{\gin}{gin}                  % gin
+\DeclareMathOperator{\glct}{glct}                % glct
+\DeclareMathOperator{\embdim}{embdim}            % embdim
+\DeclareMathOperator{\exc}{exc}                  % exc
+\DeclareMathOperator{\ev}{ev}					 % ev
+\DeclareMathOperator{\sEnd}{\mathscr{E}nd}       % sheaf End
+\DeclareMathOperator{\Fitt}{Fitt}                % Fitt
+\DeclareMathOperator{\hd}{hd}                    % hd
+\DeclareMathOperator{\Hom}{Hom}                  % Hom
+\DeclareMathOperator{\Hilb}{Hilb}                % Hilbert scheme
+\DeclareMathOperator{\htt}{ht}                   % ht
+\DeclareMathOperator{\im}{im}                    % im
+\DeclareMathOperator{\uIm}{Im}                   % Im
+\DeclareMathOperator{\uin}{in}                   % in
+\DeclareMathOperator{\id}{id}                    % id, injective dimension
+\DeclareMathOperator{\Irr}{Irr}                  % Irr
+\DeclareMathOperator{\uInt}{Int}                 % Int
+\DeclareMathOperator{\Jac}{Jac}                  % Jac
+\DeclareMathOperator{\Ker}{Ker}                  % Ker
+\DeclareMathOperator{\length}{length}            % length
+\DeclareMathOperator{\lcm}{lcm}                  % least common mulitple
+\DeclareMathOperator{\lct}{lct}                  % log canoical threshold
+\DeclareMathOperator{\lin}{lin}                  % linear part
+\DeclareMathOperator{\lcs}{LCS}                  % log canonical centers
+\DeclareMathOperator{\LLC}{LLC}                  % locus of log canonical centers
+\DeclareMathOperator{\mj}{MJ}                  % mld
+\DeclareMathOperator{\mld}{mld}                  % mld
+\DeclareMathOperator{\mult}{mult}                % multiplicity
+\DeclareMathOperator{\Mod}{Mod}                  % Mod
+\DeclareMathOperator{\Mor}{Mor}                  % Mod
+\DeclareMathOperator{\Nm}{Nm}                    % Nm
+\DeclareMathOperator{\Nlci}{Nlci}                % Nlci
+\DeclareMathOperator{\Nlc}{Nlc}                  % Nlc
+\DeclareMathOperator{\Num}{Num}                  % Num
+\DeclareMathOperator{\num}{num}                  % num
+\DeclareMathOperator{\Ob}{Ob}                    % Ob
+\DeclareMathOperator{\ord}{ord}                  % ord
+\DeclareMathOperator{\Obj}{Obj}                  % Obj
+\DeclareMathOperator{\Pic}{Pic}                  % Pic
+\DeclareMathOperator{\PLC}{PLC}                  % Place of log canonical singularities
+\DeclareMathOperator{\PGL}{{\bf PGL}}                  % PGL
+\DeclareMathOperator{\Quot}{\mathfrak{Q}uot}     % Quot: Quot functor
+\DeclareMathOperator{\qis}{qis}                  % qis: Quot functor
+\DeclareMathOperator{\Rat}{Rat}                  % Rat
+\DeclareMathOperator{\red}{red}                  % red
+\DeclareMathOperator{\Res}{Res}                  % Res
+\DeclareMathOperator{\SL}{SL}                    % SL
+\DeclareMathOperator{\Sch}{Sch}                  % Scheme category
+\DeclareMathOperator{\Set}{Set}                  % Set category
+\DeclareMathOperator{\Supp}{Supp}                % Supp
+\DeclareMathOperator{\supp}{Supp}                % Supp
+\DeclareMathOperator{\Sat}{Sat}                  % Sat
+\DeclareMathOperator{\sat}{sat}                  % sat
+\DeclareMathOperator{\Sec}{Sec}                  % Sec
+\DeclareMathOperator{\Sym}{Sym}                  % Sym
+\DeclareMathOperator{\Syz}{Syz}                  % Syz
+\DeclareMathOperator{\sHom}{\mathscr{H}om}       % sheaf Hom
+\DeclareMathOperator{\Span}{Span}                % Span
+\DeclareMathOperator{\Spec}{Spec}                % Spec
+\DeclareMathOperator{\spec}{Spec}                % Spec
+\DeclareMathOperator{\Sh}{\bf Sh}                % Sh: Sheaves category
+\DeclareMathOperator{\Sing}{Sing}                % Sing
+\DeclareMathOperator{\sing}{sing}                % sing
+\DeclareMathOperator{\Spf}{Spf}                  % Spf: formal specturm
+\DeclareMathOperator{\sgn}{sgn}                  % sgn
+\DeclareMathOperator{\Symbol}{Smb}                  % sgn
+\DeclareMathOperator{\Reg}{Reg}                  % reg
+\DeclareMathOperator{\reg}{reg}                  % reg
+\DeclareMathOperator{\pd}{pd}                    % pd, projective dimension
+\DeclareMathOperator{\Ext}{Ext}                  % Ext
+\DeclareMathOperator{\sExt}{\mathscr{E}xt}       % sheaf Ext
+\DeclareMathOperator{\Exc}{Exc}                  % Exceptioinal locus
+\DeclareMathOperator{\Proj}{Proj}                % Proj
+\DeclareMathOperator{\proj}{Proj}                % Proj
+\DeclareMathOperator{\td}{td}                    % td
+\DeclareMathOperator{\Tan}{Tan}                  % Tan
+\DeclareMathOperator{\Tor}{Tor}                  % Tor
+\DeclareMathOperator{\tot}{tot}                  % tot
+\DeclareMathOperator{\Tot}{Tot}                  % Tot
+\DeclareMathOperator{\Tr}{Tr}                    % Tr
+\DeclareMathOperator{\tr}{tr}                    % tr
+\DeclareMathOperator{\ttop}{top}                 % top
+\DeclareMathOperator{\Qcoh}{\bf Qcoh}            % Qcoh: Quais-coherent sheaves category
+\DeclareMathOperator{\val}{Val}                  % Val
+\DeclareMathOperator{\Val}{Val}                  % Val
+\DeclareMathOperator{\rank}{rank}                % rank
+
+\title{Hartshorne Solutions}
+\author{}
+\begin{document}
+\maketitle
+
+\tableofcontents
+
+\chapter{Varieties}
+Throughout this chapter, let $k$ denote an algebraically closed field.
+
+\section{Affine Varieties}
+
+\subsection{Classification of Conics in The Affine Plane}
+\begin{enumerate}
+	\item[(a)] Define $k[x] \rightarrow A(Y)$ by $x \mapsto x$. Its straightforward to check that this map is invertible with inverse defined by $x \mapsto x, y \mapsto 0$.
+	\item[(b)] Rewriting the given polynomial, we calculate $A(Z) = k[x, \frac{1}{x}]$. The group of units of $A(Z)$ is multiplicatively generated by $k^{\times}$ and $x$. Any $k$-algebra isomorphism from $k[x]$ to $A(Z)$ would restrict to an isomorphism between these rings' groups of units. Of course, that same restriction must also be an identity map on $k^{\times}$, the group of units of $k[x]$. Such an image never includes $x$ so no such isomorphism exists.
+	\item[(c)] Notice $f$ can be written as $f = g + L$ where $g$ is a homogeneous degree 2 polynomial and $L$ is the remaining terms, i.e. the linear terms and the constant. Now, we can hold the $y$ coordinate steady and apply the quadratic formula to $g$ and solve with respect to $x$, i.e. $x = a_i+b_iy$, $i = 1,2$ (note this requires $k$ to be algebraically closed). Let the discriminant of the formula be $D$. We obtain
+	$$f = (x+a_i+b_iy)(x+ a_i +b_iy) + L.$$ We claim $D = 0$ if and only if $A(W) \cong k[x]$. Indeed, if $D = 0$ then $f = (x+a+by)^2 + L$. Note that linear changes of coordinates applied ot $A(W)$ are $k$-algebra isomorphisms and so without loss of generality we may assume 
+	$$f = (ax+b)^2 + cy + d$$ and so the vanishing locus of $f$ can be rewritten as $y = ax^2 +bx+c$. One last linear change of coordinates allows us to rewrite this locus as $y = x^2$ which gives the forward direction by part a. This construction is reversible which gives the biconditional. If $D \neq 0$ we may still write $f = f_1f_2 + L$ where the $f_i$ are linearly independent linear polynomials in $x$ and $y$, as is $L$. Planar rotations induce $k$-algebra automorphisms of $A(W)$ so we may rotate the plane so that the line $L = 0$ is mapped to $x = 1$. Then the locus of $f$ can be rewritten as $1 = f_1f_2$. It's straightforward to show that the $k$-algebra hom $k[x, \frac{1}{x}] \rightarrow A(W)$ determined by $x \mapsto f_1, \frac{1}{x} \mapsto f_2$ is invertible.
+\end{enumerate}
+
+\subsection{The Twisted Cubic Curve}
+Notice $Y = Z(y - x^2,z-x^3)$ as sets in $\nA^3$. Since $y - x^2$ and $z-x^3$ are irreducible in $k[x,y,z]$, their loci each cut out a hypersurface in $\nA^3$ by prop. 1.1.13. Notice the hypersurface $H$ defined by $y=x^2$ has coordinate ring isomorphic to $k[x,z]$ via the map $x \mapsto x, z \mapsto z$. Without saying isomorphism of affine varieties, we can still use the Nullstellensatz to elucidate the dimensions of irreducible subsets of $H$ via their correspondence (thanks to that isomorphism of coordinate rings) to the irreducible subsets of $\nA^2$. Notice $X$ is a subset of $H$ defined by the equation $z-x^3$ which, under the isomorphism $A(H) \cong k[x,z]$, has the image $z-x^3$ which is an irreducible polynomial in $k[x,z]$. By prop. 1.1.13 again but applied to $\nA^2$, $X = Z(z-x^3)$ is a curve in $\nA^2$. Furthermore, by $k$-alg isomorphism theorems, $A(Y) \cong A(X)$. Hence $A(X)$ is isomorphic to a quotient ring of $k[x,z]$ with Krull dimension 1. Then $A(Y)$ has the same property, i.e. $Y$ is a curve in $H$ and subsequently a curve in $\nA^3$. We've already chosen generators, i.e. $I(Y) = (y-x^2, z-x^3)$ and we've already calculated $$A(Y) \cong A(X) = k[x,z]/(z-x^3) \cong k[x].$$
+
+\subsection{Practice with Intersections}
+Notice $xz-x = x(z-1)$ which has loci consisting of the union of two hyperplanes of $\nA^3$ with intersection $Z(x,z-1)$ which is a line in $\nA^3$. Then 
+	\begin{align*}
+ Y 	&= Z(x) \cup Z(z-1)) \cap Z(x^2-yz) \\ 
+ 	&= (Z(x) \cap Z(x^2-yz)) \cup (Z(z-1) \cap Z(x^2-yz)) \\ 
+ 	&= Z(x,x^2-yz) \cup Z(z-1,x^2-yz) \\
+ 	&= Z(x,yz) \cup Z(z-1,x^2-y) \\
+ 	&= Z(x,y) \cup Z(x,z) \cup Z(z-1,x^2-y) .
+	\end{align*} We claim that the three needed components are indeed the three loci in that union, meaning the components of $Y$ are two lines and a parabola in $\nA^3$. Hence we need only show that $(x,y), (x,z)$ and $(z-1,x^2-y)$ are prime ideals in $k[x,y,z]$. The first two are obviously prime whereas $(z-1,x^2-y)$ is prime since
+	$$k[x,y,z]/(z-1,x^2-y) \cong k[x,y]/(x^2-y) \cong k[x]$$ is an integral domain.
+	
+\subsection{Product Topology versus Zariski Topology}
+We must show that there is no homeomorphism from $X = \nA^2$ with the Zariski topology to $Y = \nA^1 \times \nA^1$ with the product topology of the Zariski topology on the $\nA^1$. Suppose $f: X \rightarrow Y$ is a homeomorphism. Consider $Z = Z(y-x^2)$ is an irreducible curve in $X$. Let $L = Z(y-x)$. Consider that each of $f(Z)$ and $f(L)$ must be irreducible dimension 1 closed subspaces of $Y$. The only such subspaces in $Y$ are of the form $\nA^1 \times \{\text{pt}\}$ or $\{\text{pt}\} \times \nA^1$. However,
+$$f(\{(0,0),(1,1)\})=f(Z \cap L) = f(Z) \cap f(L)$$
+and the only intersections possible between irreducible proper closed subspaces of $Y$ are singleton points.
+
+\subsection{Characterization of Affine Coordinate Rings}
+For the forward direction, we are given $B \cong k[x_1, \dots, x_n]/I(X)$ where $X$ is that algebraic set in $\nA^n$. Then $B$ is obviously a finitely generated $k$-algebra and $I(X)$ is a radical ideal by the Nullstellensatz. To see that this $B$ is nilpotent-free, suppose $f^n + I(X) = 0$ in $B$. Then $f^n \in I(X)$ and since $I(X)$ is a radical ideal, $f \in I(X)$ which is to say $f + I(X) = 0$ in $B$. Note that this argument works in reverse; given a nilpotent-free quotient ring $R/J$, if $f^n \in J$ then $f^n + J = 0$ in $R/J$ which forces $f + J = 0$ and hence $f \in J$.
+
+Conversely, let $B$ be a nilpotent-free finitely generated $k$-algebra. Then there exists a polynomial ring $k[x_1, \dots, x_n]$ and an ideal $J$ for which $B \cong k[x_1, \dots, x_n]/J$. From the previous paragraph, $J$ is a radical ideal. Let $X = Z(J)$. It is tempting to end the proof here but we can't, i.e. stating $$B \cong k[x_1, \dots, x_n]/I \cong k[x_1, \dots, x_n]/I(X) = A(X)$$ would miss the crucial step that $k[x_1, \dots, x_n]/I \cong k[x_1, \dots, x_n]/I(X)$ requires the fact that $J$ is a radical ideal since $$k[x_1, \dots, x_n]/I(X) = k[x_1, \dots, x_n]/I(Z(J)) = k[x_1, \dots, x_n]/\sqrt{J}.$$
+
+\subsection{Irreducible and Dense Sets}
+Let $X$ be a space. First, suppose $\emptyset \neq U \subseteq X$ be open. Define a collection of open subsets of $X$ $\{V_i\}_{i \in I}$ where $i \in I$ if and only if $V_i$ does not contain an element of $U$. Let $V$ be the union of the $V_i$. Then $V$ and $U$ are both open. We claim $X = U \cup V$. Indeed, if $x \in X - U$ then there must be at least one $V_i$ containing $X$. If $X$ is irreducible, write $X = \overline{U} \cup \overline{V}$ which forces $\overline{V}$ to be empty since $U$ is nonempty. Then $V$ is empty as are all of the $V_i$. Spoken another way, every open subset of $X$ contains a point of $U$, i.e. $U$ is dense in $X$. Furthermore, we claim $U$ is irreducible whenever $X$ is irreducible. Write $U = U_1 \cup U_2$ and then take the closure of this equation to find
+\[
+X = \overline{U} = \overline{U_1 \cup U_2} = \overline{U_1} \cup \overline{U_2} \subseteq X
+\] which means we have equality throughout. In particular $X = \overline{U_1} \cup \overline{U_2}$ and since $X$ is irreducible it must be the case that one of the $\overline{U_i}$ are empty and this forces one of the $U_i$ to also be empty.
+
+Now let $Y$ be a nonempty irreducible subspace of $X$ with $X$ not necessarily irreducible. To see that $\overline{Y}$ is also irreducible, write $\overline{Y} = Y_1 \cup Y_2$ with the $Y_i$ are closed in $\overline{Y}$. Intersecting both sides of that equation with $Y$ gives
+\begin{align*}
+	Y \cap \overline{Y} &= Y \cap (Y_1 \cup Y_2) \\
+	Y &= (Y \cap Y_1) \cup (Y \cap Y_2).
+\end{align*}
+Since $Y$ is a subspace of $\overline{Y}$, the sets $Y \cap Y_i$ are closed. Since $Y$ is irreducible, one of these sets is empty and the other is nonempty. Without loss of generality, assume $Y = Y \cap Y_1$ or reindex. Then $Y \subseteq Y_1$. Taking closures,
+\[
+\overline{Y} \subseteq \overline{Y_1} = Y_1 \subseteq \overline{Y}
+\] which means we have equality throughout. That is, $\overline{Y} = Y_1$.
+
+\subsection{Properties of Noetherian Spaces}
+First, for $(i \implies ii)$, suppose $\{V_i\}_{i \in I}$ is a nonempty family of closed subsets of $X$. Note that an element of the family $V_i$ is minimal if $V_j \subseteq V_i$ implies $j = i$. For the sake of the proof assume $I$ has at least two elements. If neither of those are a minimal element then there exists a third element $V_1$ which is contained in their intersection. If $V_1$ is not minimal then there exists a proper subset $V_2$. Using the axiom of choice, we construct a linear subfamily and since $X$ is noetherian this subfamily must have a minimal element. The converse is trivial since linear families of closed subsets of $X$ are in the scope of all possible families of closed subsets of $X$. Note that $(i \iff iii)$ by taking complements in the definition of noetherian. From there, $(iii \iff iv)$ by taking the argument for $(i \iff ii)$ above and applying set complements in $X$.
+\end{document}

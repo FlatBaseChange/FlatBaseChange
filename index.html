@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="theme-color" content="#f2f0e9" />
+		<meta name="description" content="The FlatBaseChange manuscript, source files, and release history." />
+		<title>FlatBaseChange | Manuscript</title>
+		<style>
+			:root {
+				color-scheme: light;
+				--paper: #f2f0e9;
+				--ink: #1d2925;
+				--muted: #64716b;
+				--line: #c9cec4;
+				--accent: #bd4d32;
+				--green: #355b4d;
+				--serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+				--mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+			}
+			* { box-sizing: border-box; }
+			body {
+				margin: 0;
+				background-color: var(--paper);
+				background-image: radial-gradient(#687a6a18 0.65px, transparent 0.65px);
+				background-size: 7px 7px;
+				color: var(--ink);
+				font-family: var(--serif);
+			}
+			a { color: inherit; }
+			main { width: min(100% - 48px, 900px); margin: 0 auto; padding: 62px 0 80px; }
+			h1 { font-size: clamp(48px, 8vw, 82px); font-weight: 500; letter-spacing: -0.045em; line-height: 0.98; margin: 0 0 8px; }
+			.subtitle { color: var(--muted); font-size: 20px; line-height: 1.4; margin: 0 0 30px; }
+			.actions { display: flex; flex-wrap: wrap; gap: 10px; }
+			.action {
+				min-height: 46px;
+				padding: 0 16px;
+				border: 1px solid var(--ink);
+				display: inline-flex;
+				align-items: center;
+				gap: 10px;
+				font-family: var(--mono);
+				font-size: 11px;
+				text-decoration: none;
+				transition: background-color 160ms ease, color 160ms ease;
+			}
+			.action.primary { background: var(--green); color: #fff; border-color: var(--green); }
+			.action:hover:not([aria-disabled="true"]) { background: var(--accent); border-color: var(--accent); color: #fff; }
+			.action[aria-disabled="true"] { color: #78817b; border-color: var(--line); cursor: not-allowed; }
+			.action .arrow { font-size: 15px; line-height: 0; }
+			.preview { margin-top: 28px; min-height: 180px; border: 1px solid var(--line); display: grid; place-items: center; text-align: center; padding: 24px; }
+			.preview p { max-width: 310px; margin: 0; color: var(--muted); font-size: 15px; line-height: 1.55; }
+			.preview iframe { width: 100%; height: 580px; border: 0; }
+			.preview:has(iframe) { padding: 0; display: block; }
+			.changelog { margin-top: 42px; border-top: 1px solid var(--ink); padding-top: 14px; }
+			.changelog h2 { font: 11px var(--mono); letter-spacing: 0.08em; text-transform: uppercase; margin: 0 0 16px; }
+			.log-entry { display: grid; grid-template-columns: 90px 1fr; gap: 13px; padding: 0 0 21px; border-bottom: 1px solid var(--line); }
+			.log-date { color: var(--muted); font: 10px/1.6 var(--mono); }
+			.log-entry p { margin: 0; font-size: 15px; line-height: 1.5; }
+			.log-empty { color: var(--muted); font-size: 15px; line-height: 1.55; margin: 0; }
+			@media (max-width: 700px) {
+				main { width: min(100% - 36px, 560px); padding: 46px 0 56px; }
+				.preview iframe { height: 440px; }
+			}
+			@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; } }
+		</style>
+	</head>
+	<body>
+		<main>
+			<h1>FlatBaseChange</h1>
+			<p class="subtitle">Solutions to Hartshorne Exercises</p>
+			<p class="subtitle">Currently under construction</p>
+			<div class="actions">
+				<a class="action primary" id="pdf-link" href="HartshorneSolutions/Hartshorne%20Solutions.pdf" target="_blank" rel="noopener" aria-disabled="true"><span>Read PDF</span><span class="arrow" aria-hidden="true">↗</span></a>
+				<a class="action" id="source-link" href="HartshorneSolutions/Hartshorne%20Solutions.tex" download aria-disabled="true"><span>LaTeX source</span><span class="arrow" aria-hidden="true">↓</span></a>
+			</div>
+			<div class="preview" id="preview" aria-label="PDF preview">
+				<p>The PDF preview will appear here once the document is added.</p>
+			</div>
+			<section class="changelog" aria-labelledby="changelog-heading">
+				<h2 id="changelog-heading">Changelog</h2>
+				<p class="log-empty">No manuscript updates have been published yet.</p>
+			</section>
+		</main>
+		<script>
+			const pdfLink = document.querySelector("#pdf-link");
+			const sourceLink = document.querySelector("#source-link");
+			const preview = document.querySelector("#preview");
+			[pdfLink, sourceLink].forEach((link) => {
+				link.addEventListener("click", (event) => {
+					if (link.getAttribute("aria-disabled") === "true") event.preventDefault();
+				});
+			});
+
+			async function checkFile(path) {
+				try {
+					const response = await fetch(path, { method: "HEAD" });
+					return response.ok;
+				} catch {
+					return false;
+				}
+			}
+
+			Promise.all([checkFile("HartshorneSolutions/Hartshorne%20Solutions.pdf"), checkFile("HartshorneSolutions/Hartshorne%20Solutions.tex")]).then(([hasPdf, hasSource]) => {
+				if (hasPdf) {
+					pdfLink.removeAttribute("aria-disabled");
+					preview.innerHTML = '<iframe src="HartshorneSolutions/Hartshorne%20Solutions.pdf" title="Hartshorne Solutions PDF"></iframe>';
+				}
+				if (hasSource) sourceLink.removeAttribute("aria-disabled");
+			});
+		</script>
+	</body>
+</html>
